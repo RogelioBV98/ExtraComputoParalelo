@@ -1,0 +1,43 @@
+version: "3.8"
+services:
+  oracle1:
+    image: gvenzl/oracle-xe:18-slim
+    container_name: oracle1
+    environment:
+      - ORACLE_PASSWORD=Oracle123
+      - ORACLE_CHARACTERSET=AL32UTF8
+    ports:
+      - "1521:1521"
+    volumes:
+      - ./oracle-init/oracle-a.sql:/container-entrypoint-initdb.d/oracle-a.sql:ro
+    networks:
+      - orcl_net
+
+  oracle2:
+    image: gvenzl/oracle-xe:18-slim
+    container_name: oracle2
+    environment:
+      - ORACLE_PASSWORD=Oracle123
+      - ORACLE_CHARACTERSET=AL32UTF8
+    ports:
+      - "1522:1521"
+    volumes:
+      - ./oracle-init/oracle-b.sql:/container-entrypoint-initdb.d/oracle-b.sql:ro
+    networks:
+      - orcl_net
+
+  oracle3:
+    image: gvenzl/oracle-xe:18-slim
+    container_name: oracle3
+    environment:
+      - ORACLE_PASSWORD=Oracle123
+    ports:
+      - "1523:1521"
+    volumes:
+      - ./oracle-init/CPD_Bancos.sql:/container-entrypoint-initdb.d/CPD_Bancos.sql:ro
+    networks:
+      - orcl_net
+
+networks:
+  orcl_net:
+    driver: bridge

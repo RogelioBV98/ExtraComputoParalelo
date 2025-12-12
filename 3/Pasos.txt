@@ -1,0 +1,34 @@
+wsl --install
+
+wsl --update
+
+https://github.com/docker-archive/toolbox/releases/tag/v19.03.1
+
+docker-compose up -d
+
+docker exec -it oracle1 bash
+
+impdp system/Oracle123 schemas=SYSTEM dumpfile=oracle1.dmp directory=DATA_PUMP_DIR
+
+exit
+
+docker exec -it oracle2 bash
+
+impdp system/Oracle123 schemas=SYSTEM dumpfile=oracle2.dmp directory=DATA_PUMP_DIR
+
+exit
+
+docker exec -it oracle3 bash
+
+impdp system/Oracle123 schemas=SYSTEM dumpfile=oracle3.dmp directory=DATA_PUMP_DIR
+
+exit
+
+SELECT db_link FROM user_db_links;
+
+cd python
+
+pip install -r requirements.txt
+
+python app.py
+
